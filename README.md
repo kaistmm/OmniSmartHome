@@ -139,7 +139,7 @@ Use `MODEL` to change the agent, `PARALLEL` to set the number of concurrent epis
 (default: 8), and `CASES`, `QTS`, `LEVELS`, or `PER_LEVEL` to select a subset.
 These options also apply to PROME.
 
-## 🧠 4. PROME
+## 🤖 4. PROME
 
 PROME combines perception tools with procedural memory that guides which evidence to gather
 next. Memory tables for Gemini-2.5 Flash and Pro are included, with both prior-only and
