@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnismarthome-agent"
+version = "0.1.0"
+description = "Smart-home simulator, ReAct agent, ProMe procedural memory and evaluators for the OmniSmartHome audio-visual benchmark"
+requires-python = ">=3.13"
+dependencies = [
+    "faiss-cpu>=1.13.0",
+    "fastapi>=0.122.0",
+    "langchain>=1.1.0",
+    "langchain-community>=0.4.1",
+    "langchain-openai>=1.1.0",
+    "langchain-text-splitters>=1.0.0",
+    "numpy>=1.26",
+    "openai>=2.8.1",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "requests>=2.32.5",
+    "tqdm>=4.66",
+    "uvicorn>=0.38.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "prompts*"]

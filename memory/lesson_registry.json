@@ -1,0 +1,34 @@
+[
+  {
+    "lesson_id": "lesson_001",
+    "lesson": "Identifying a specific device in a room image by a pointing gesture when the user refers to it as 'this' or 'that' to request information about it."
+  },
+  {
+    "lesson_id": "lesson_002",
+    "lesson": "Identifying a specific device in a room image by its position relative to the user's body (e.g., above head, to the left) when the user refers to it with such spatial descriptors."
+  },
+  {
+    "lesson_id": "lesson_003",
+    "lesson": "Identifying a specific device in a room image by its audible sound when the user refers to it as the source of that sound to request information about it."
+  },
+  {
+    "lesson_id": "lesson_004",
+    "lesson": "Identifying a specific device in a room image by the user explicitly naming the device and room to request an action on it."
+  },
+  {
+    "lesson_id": "lesson_005",
+    "lesson": "Identifying a specific household member from a room image to resolve pronoun references (e.g., 'his' or 'her') for room-based requests."
+  },
+  {
+    "lesson_id": "lesson_006",
+    "lesson": "Identifying a specific device in a room image by the user explicitly naming the room to request an action on a device within that room."
+  },
+  {
+    "lesson_id": "lesson_007",
+    "lesson": "Identifying a specific device in a room image by both the audible sound it is producing and its position relative to the user's body to request information about it."
+  },
+  {
+    "lesson_id": "lesson_008",
+    "lesson": "Identifying a specific device in a room image by the user describing a room state (e.g., air quality, temperature) to determine which device can modify that state."
+  }
+]

@@ -1,0 +1,6 @@
+data/
+results/
+specs/
+.env
+__pycache__/
+*.egg-info/
