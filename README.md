@@ -5,7 +5,6 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2609.32569-b31b1b.svg)](https://arxiv.org/abs/2609.32569)
 [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8c1b13.svg)](https://openreview.net/forum?id=nkWf0oVWBW)
 [![Project Page](https://img.shields.io/badge/Project-Page-2563eb.svg)](https://omni-smart-home.github.io/)
-[![Demo](https://img.shields.io/badge/Demo-Videos-16a34a.svg)](https://omni-smart-home.github.io/#demos)
 
 **[Jihoo Jung](https://jihoojung0106.github.io/)**<sup>*</sup>&nbsp;·&nbsp;**[Suho Yoo](https://suho-yoo.github.io/)**<sup>*</sup>&nbsp;·&nbsp;**[Jeongsoo Choi](https://choijeongsoo.github.io/)**&nbsp;·&nbsp;**[Hyebin Cho](https://hyebin-c.github.io/)**<br>
 **Tae Wook Haam**&nbsp;·&nbsp;**[Hyeonggon Ryu](https://sites.google.com/view/hyeonggonryu)**&nbsp;·&nbsp;**Sumin Park**&nbsp;·&nbsp;**[Joon Son Chung](https://mm.kaist.ac.kr/joon/)**
