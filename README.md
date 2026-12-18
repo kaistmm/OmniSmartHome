@@ -38,6 +38,13 @@ two agents that share the same ReAct implementation:
 See the [demo videos](https://omni-smart-home.github.io/#demos) and
 [benchmark examples](https://omni-smart-home.github.io/#samples) for the different grounding types.
 
+## ✅ TODO
+
+- [x] Vanilla agent code
+- [x] PROME agent code
+- [x] Synthetic dataset release
+- [ ] Real-world dataset release
+
 ## 🛠️ 1. Environment
 
 Use **Python 3.13 or later**. Run all commands from the root of this repository.
