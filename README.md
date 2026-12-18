@@ -128,36 +128,15 @@ MODEL=google/gemini-2.5-pro bash run_vanilla.sh
 The agent must support both image and audio inputs. Agent decoding defaults are **temperature
 0.6**, **seed 42**, and **at most 20 ReAct steps**.
 
-### Run options
-
-The same options apply to `run_vanilla.sh` and `run_prome.sh` unless marked otherwise.
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `MODEL` | `google/gemini-2.5-flash` | Agent model ID |
-| `PARALLEL` | `8` | Number of concurrent episodes |
-| `CASES`, `QTS`, `LEVELS` | all | Space-separated directory names to evaluate |
-| `PER_LEVEL` | all | First N episodes in each selected `<case>/<qt>/<level>` |
-| `JUDGE_MODEL` | `openai/gpt-5-mini` | GOAL judge for Q1 and infeasible requests |
-| `DEFER_JUDGE` | `0` | Set to `1` to skip judge calls and report those GOAL scores as pending |
-| `REASONING` | provider default | OpenRouter reasoning options as JSON, e.g. `'{"enabled": true}'` |
-| `SEED` | `42` | Decoding seed |
-| `EPISODE_TIMEOUT` | `2400` | Time limit per episode, in seconds |
-| `DATA_ROOT` | `data` | Benchmark and tool-cache location |
-| `RUN` | `vanilla` / `prome_grpo` | Result subdirectory; PROME's default follows the selected table |
-| `API_BASE` | `https://openrouter.ai/api/v1` | OpenAI-compatible endpoint; its key is read from `OPENROUTER_API_KEY` |
-| `TABLE` | `grpo` | PROME only: `grpo` or `prior` |
-| `STATE_POLICY` | model-specific table | PROME only: explicit path to a policy table |
+Use `MODEL` to change the agent, `PARALLEL` to set the number of concurrent episodes
+(default: 8), and `CASES`, `QTS`, `LEVELS`, or `PER_LEVEL` to select a subset.
+These options also apply to PROME.
 
 ## 🧠 4. PROME
 
-PROME augments the agent with two components:
-
-1. **Perception tools** provide evidence about speech, sounds, people, gestures, and identity.
-2. **Procedural memory** maps the current lesson and decision state to a distribution over
-   grounding actions. At each step until the target is declared, the most likely action is added
-   to the agent's prompt as a `[GROUNDING HINT]`. The agent interprets the evidence and executes
-   the request through the simulator tools.
+PROME combines perception tools with procedural memory that guides which evidence to gather
+next. Memory tables for Gemini-2.5 Flash and Pro are included, with both prior-only and
+GRPO-updated versions.
 
 ### Perception models
 
@@ -189,26 +168,10 @@ MODEL=google/gemini-2.5-pro bash run_prome.sh
 
 # Prior-only table, before the GRPO update
 TABLE=prior bash run_prome.sh
-
-# A small subset with PROME
-CASES=c2 QTS="q1 q3" PER_LEVEL=2 bash run_prome.sh
 ```
 
-The released memory files are:
-
-| Path | Content |
-|---|---|
-| `memory/<model>/policy_grpo.json` | Cost prior + one GRPO update on training rollouts |
-| `memory/<model>/policy_prior.json` | Policy before the GRPO update |
-| `memory/lesson_registry.json` | Grounding lessons describing different situations |
-| `memory/lesson_assignments.jsonl` | Lesson assignments for all 1,360 synthetic evaluation episodes |
-
-Here `<model>` is `gemini-2.5-flash` or `gemini-2.5-pro`. To use one of these tables with another
-backbone, set `MODEL` and explicitly select a table, for example
+To use a released table with another backbone, set `MODEL` and
 `STATE_POLICY=memory/gemini-2.5-flash/policy_grpo.json`.
-
-Each PROME trajectory records the injected hints in `agent_events`: `state_hint_text` contains
-the text shown to the model, and `state_hint` records the policy decision.
 
 ## 📊 5. Evaluation
 
@@ -220,9 +183,6 @@ python scripts/score.py results/vanilla/google_gemini-2.5-flash
 
 # PROME with the GRPO table
 python scripts/score.py results/prome_grpo/google_gemini-2.5-flash
-
-# Include individual episode results
-python scripts/score.py results/vanilla/google_gemini-2.5-flash --per-episode
 ```
 
 Two metrics are reported independently:
@@ -232,40 +192,8 @@ Two metrics are reported independently:
 - **GOAL** — whether the request is handled correctly. Control and scheduling tasks are checked
   against the simulator outcomes; Q1 answers and infeasible-request responses use the LLM judge.
 
-Scores aggregate **saved episode results**. A missing declaration fails GROUND, and recorded
-errors or timeouts count as failed GOALs. With `DEFER_JUDGE=1`, pending episodes remain in the
-GROUND denominator and are excluded from GOAL until judged. Check the reported episode count
-against the intended run size: missing result files are not included in the tally.
-
-### Outputs and resuming
-
-Each episode starts its own simulator and writes a JSON trajectory containing `steps`,
-`tools_invoked`, and `evaluation_result`:
-
-```text
-results/<run>/<model>/<case>/<qt>/<level>/<episode>/<model>/<episode>.json
-```
-
-Model IDs replace `/` and `:` with `_` in directory names. Default run names are `vanilla`,
-`prome_grpo`, and `prome_prior`. Re-running a script skips episodes with an existing result.
-An episode that exceeds `EPISODE_TIMEOUT` receives a failure record; delete that record to
-retry it.
-
-## 🗂️ Code layout
-
-| Path | Content |
-|---|---|
-| `run_vanilla.sh`, `run_prome.sh` | Agent launchers |
-| `scripts/` | Data download, evaluation specs, episode execution, and scoring |
-| `src/simulator/` | Matter-style smart-home simulator |
-| `src/agents/strategies/react_agent.py` | ReAct loop, multimodal inputs, and memory hints |
-| `src/agents/tools.py` | Smart-home and perception tools |
-| `src/agents/memory/` | PROME decision state and policy runtime |
-| `src/agents/providers/` | OpenAI-compatible model client |
-| `src/pipelines/episode_evaluation/` | Episode runner and query-specific evaluators |
-| `prompts/` | Agent and judge prompts |
-| `memory/` | Released PROME tables and lesson assignments |
-| `docs/clusters/` | Matter cluster documentation |
+Trajectories are saved under `results/`. Scores cover saved episode results, so check the
+reported episode count against the intended run size. Re-running a script skips existing results.
 
 ## 📖 Citation
 
