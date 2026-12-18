@@ -9,8 +9,6 @@
 **[Jihoo Jung](https://jihoojung0106.github.io/)\***&nbsp;·&nbsp;**[Suho Yoo](https://suho-yoo.github.io/)\***&nbsp;·&nbsp;**[Jeongsoo Choi](https://choijeongsoo.github.io/)**&nbsp;·&nbsp;**[Hyebin Cho](https://hyebin-c.github.io/)**<br>
 **Tae Wook Haam**&nbsp;·&nbsp;**[Hyeonggon Ryu](https://sites.google.com/view/hyeonggonryu)**&nbsp;·&nbsp;**Sumin Park**&nbsp;·&nbsp;**[Joon Son Chung](https://mm.kaist.ac.kr/joon/)**
 
-\* Equal contribution.
-
 *ICLR 2027*
 
 </div>
